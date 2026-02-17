@@ -1,0 +1,683 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #2c3e50;
+}
+
+body {
+  background: linear-gradient(135deg, #e8ecf1 0%, #d5dce6 50%, #c9d4e0 100%);
+  margin: 0;
+  min-height: 100vh;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 10px;
+  padding: 30px 0 20px;
+  border-bottom: 2px solid #5b8a9a;
+}
+
+.title-block {
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  text-align: center;
+  color: #2c4a5a;
+  margin: 0;
+  font-size: 2.4em;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-style: italic;
+  color: #5b8a9a;
+  margin: 6px 0 0;
+  font-size: 0.95em;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+}
+
+.btn-toggle-dark {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8px 18px;
+  border: 1px solid #5b8a9a;
+  border-radius: 20px;
+  background: rgba(91, 138, 154, 0.1);
+  cursor: pointer;
+  font-size: 0.8em;
+  color: #5b8a9a;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+.btn-toggle-dark:hover {
+  background: #5b8a9a;
+  color: #fff;
+}
+
+/* Dashboard */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 30px 0;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(91, 138, 154, 0.2);
+  border-radius: 12px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(44, 74, 90, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-top: 3px solid #5b8a9a;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(44, 74, 90, 0.12);
+}
+
+.card h3 {
+  margin: 0 0 10px 0;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #5b8a9a;
+  font-weight: 600;
+}
+
+.card .amount {
+  font-size: 1.7em;
+  font-weight: 700;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.card .amount.debt {
+  color: #c0392b;
+}
+
+.card .amount.interest {
+  color: #d4782f;
+}
+
+/* Table */
+.table-container {
+  overflow-x: auto;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(91, 138, 154, 0.2);
+  box-shadow: 0 4px 12px rgba(44, 74, 90, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+}
+
+thead {
+  background: linear-gradient(135deg, #2c4a5a, #3d6b7e);
+  color: #e8f0f2;
+}
+
+th {
+  padding: 14px 14px;
+  text-align: left;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid rgba(91, 138, 154, 0.1);
+  white-space: nowrap;
+  font-size: 0.93em;
+}
+
+tbody tr {
+  transition: background 0.2s;
+}
+
+tbody tr:hover {
+  background: rgba(91, 138, 154, 0.06);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-edit {
+  background: #5b8a9a;
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 0.8em;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: background 0.2s;
+}
+
+.btn-edit:hover {
+  background: #4a7585;
+}
+
+.btn-delete {
+  background: transparent;
+  color: #c0392b;
+  border: 1px solid #c0392b;
+  padding: 6px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 0.8em;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: all 0.2s;
+}
+
+.btn-delete:hover {
+  background: #c0392b;
+  color: #fff;
+}
+
+/* Custom Payment Input (inline in table) */
+.custom-payment-input {
+  width: 100px;
+  padding: 6px 10px;
+  border: 1px solid rgba(91, 138, 154, 0.3);
+  border-radius: 6px;
+  font-size: 0.88em;
+  font-family: 'Inter', sans-serif;
+  background: rgba(255, 255, 255, 0.8);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.custom-payment-input:focus {
+  outline: none;
+  border-color: #5b8a9a;
+  box-shadow: 0 0 0 3px rgba(91, 138, 154, 0.15);
+}
+
+.custom-payment-input::placeholder {
+  color: #8fa8b5;
+}
+
+td .savings-positive {
+  color: #217a4b;
+  font-weight: 600;
+}
+
+/* Form */
+.debt-form {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 26px;
+  border: 1px solid rgba(91, 138, 154, 0.2);
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 12px rgba(44, 74, 90, 0.08);
+  border-left: 4px solid #5b8a9a;
+}
+
+.debt-form h3 {
+  margin: 0 0 18px 0;
+  color: #2c4a5a;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2em;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 0.7fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.form-row input {
+  padding: 11px 14px;
+  border: 1px solid rgba(91, 138, 154, 0.3);
+  border-radius: 8px;
+  font-size: 0.93em;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.8);
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-row input:focus {
+  outline: none;
+  border-color: #5b8a9a;
+  box-shadow: 0 0 0 3px rgba(91, 138, 154, 0.15);
+}
+
+.form-row input::placeholder {
+  color: #8fa8b5;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.form-actions button {
+  padding: 11px 28px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9em;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-actions button[type="submit"] {
+  background: linear-gradient(135deg, #5b8a9a, #4a7585);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(91, 138, 154, 0.3);
+}
+
+.form-actions button[type="submit"]:hover {
+  background: linear-gradient(135deg, #4a7585, #3d6b7e);
+  box-shadow: 0 4px 12px rgba(91, 138, 154, 0.4);
+}
+
+.btn-cancel {
+  background: #8fa8b5;
+  color: #fff;
+}
+
+.btn-cancel:hover {
+  background: #7a96a5;
+}
+
+/* What-If Calculator / Second Opinion */
+.calculator {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 26px;
+  border: 1px solid rgba(91, 138, 154, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(44, 74, 90, 0.08);
+  border-left: 4px solid #d4782f;
+}
+
+.calculator h3 {
+  margin: 0 0 4px 0;
+  color: #2c4a5a;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2em;
+}
+
+.calc-description {
+  color: #5b8a9a;
+  font-size: 0.9em;
+  margin: 0 0 18px 0;
+  font-style: italic;
+}
+
+.calc-controls {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.calc-controls select {
+  padding: 11px 14px;
+  border: 1px solid rgba(91, 138, 154, 0.3);
+  border-radius: 8px;
+  font-size: 0.93em;
+  min-width: 200px;
+  background: rgba(255, 255, 255, 0.8);
+  font-family: 'Inter', sans-serif;
+  color: #2c4a5a;
+}
+
+.calc-input {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.calc-input label {
+  font-size: 0.8em;
+  color: #5b8a9a;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calc-input input {
+  padding: 11px 14px;
+  border: 1px solid rgba(91, 138, 154, 0.3);
+  border-radius: 8px;
+  font-size: 0.93em;
+  width: 180px;
+  background: rgba(255, 255, 255, 0.8);
+  font-family: 'Inter', sans-serif;
+}
+
+.calc-input input:focus {
+  outline: none;
+  border-color: #5b8a9a;
+  box-shadow: 0 0 0 3px rgba(91, 138, 154, 0.15);
+}
+
+.calc-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.calc-column {
+  background: rgba(91, 138, 154, 0.06);
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(91, 138, 154, 0.15);
+}
+
+.calc-column.adjusted {
+  background: rgba(91, 138, 154, 0.12);
+  border-color: rgba(91, 138, 154, 0.3);
+}
+
+.calc-column h4 {
+  margin: 0 0 12px 0;
+  color: #2c4a5a;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1em;
+}
+
+.calc-column p {
+  margin: 5px 0;
+  font-size: 0.93em;
+  color: #3d5a6a;
+}
+
+.calc-savings {
+  grid-column: 1 / -1;
+  padding: 14px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.savings-positive {
+  color: #217a4b;
+  background: rgba(39, 174, 96, 0.1);
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(39, 174, 96, 0.2);
+  margin: 0;
+  font-size: 0.95em;
+}
+
+.savings-negative {
+  color: #c0392b;
+  background: rgba(192, 57, 43, 0.08);
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(192, 57, 43, 0.15);
+  margin: 0;
+  font-size: 0.95em;
+}
+
+/* Dark Mode — Night Shift */
+body.dark {
+  background: linear-gradient(135deg, #0f1923 0%, #162432 50%, #1a2d3d 100%);
+  color: #c8d8e4;
+}
+
+body.dark .app {
+  color: #c8d8e4;
+}
+
+body.dark .header {
+  border-bottom-color: #3d6b7e;
+}
+
+body.dark h1 {
+  color: #8bbac9;
+}
+
+body.dark .subtitle {
+  color: #5b8a9a;
+}
+
+body.dark .btn-toggle-dark {
+  background: rgba(91, 138, 154, 0.15);
+  border-color: #3d6b7e;
+  color: #8bbac9;
+}
+
+body.dark .btn-toggle-dark:hover {
+  background: #3d6b7e;
+  color: #e8f0f2;
+}
+
+body.dark .card {
+  background: rgba(22, 36, 50, 0.9);
+  border-color: rgba(61, 107, 126, 0.3);
+  border-top-color: #3d6b7e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body.dark .card h3 {
+  color: #5b8a9a;
+}
+
+body.dark .card .amount {
+  color: #c8d8e4;
+}
+
+body.dark .card .amount.debt {
+  color: #e74c3c;
+}
+
+body.dark .card .amount.interest {
+  color: #e6944a;
+}
+
+body.dark .table-container {
+  border-color: rgba(61, 107, 126, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body.dark table {
+  background: rgba(22, 36, 50, 0.95);
+}
+
+body.dark thead {
+  background: linear-gradient(135deg, #1a3a4a, #2c4a5a);
+}
+
+body.dark td {
+  border-bottom-color: rgba(61, 107, 126, 0.15);
+  color: #b0c8d4;
+}
+
+body.dark tbody tr:hover {
+  background: rgba(91, 138, 154, 0.08);
+}
+
+body.dark .btn-edit {
+  background: #3d6b7e;
+}
+
+body.dark .btn-edit:hover {
+  background: #4a7f94;
+}
+
+body.dark .btn-delete {
+  border-color: #a03025;
+  color: #e05a4f;
+}
+
+body.dark .btn-delete:hover {
+  background: #a03025;
+  color: #fff;
+}
+
+body.dark .debt-form,
+body.dark .calculator {
+  background: rgba(22, 36, 50, 0.9);
+  border-color: rgba(61, 107, 126, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body.dark .debt-form {
+  border-left-color: #3d6b7e;
+}
+
+body.dark .calculator {
+  border-left-color: #d4782f;
+}
+
+body.dark .debt-form h3,
+body.dark .calculator h3 {
+  color: #8bbac9;
+}
+
+body.dark .form-row input,
+body.dark .calc-controls select,
+body.dark .calc-input input {
+  background: rgba(15, 25, 35, 0.8);
+  border-color: rgba(61, 107, 126, 0.3);
+  color: #c8d8e4;
+}
+
+body.dark .form-row input::placeholder {
+  color: #4a7080;
+}
+
+body.dark .form-row input:focus,
+body.dark .calc-input input:focus {
+  border-color: #5b8a9a;
+  box-shadow: 0 0 0 3px rgba(91, 138, 154, 0.2);
+}
+
+body.dark .calc-description {
+  color: #5b8a9a;
+}
+
+body.dark .calc-input label {
+  color: #5b8a9a;
+}
+
+body.dark .calc-column {
+  background: rgba(91, 138, 154, 0.08);
+  border-color: rgba(61, 107, 126, 0.2);
+}
+
+body.dark .calc-column.adjusted {
+  background: rgba(91, 138, 154, 0.15);
+  border-color: rgba(61, 107, 126, 0.35);
+}
+
+body.dark .calc-column h4 {
+  color: #8bbac9;
+}
+
+body.dark .calc-column p {
+  color: #a0b8c4;
+}
+
+body.dark .savings-positive {
+  background: rgba(39, 174, 96, 0.12);
+  border-color: rgba(39, 174, 96, 0.25);
+  color: #4ac67e;
+}
+
+body.dark .savings-negative {
+  background: rgba(192, 57, 43, 0.12);
+  border-color: rgba(192, 57, 43, 0.2);
+  color: #e05a4f;
+}
+
+body.dark .calc-controls select {
+  color: #c8d8e4;
+}
+
+body.dark .custom-payment-input {
+  background: rgba(15, 25, 35, 0.8);
+  border-color: rgba(61, 107, 126, 0.3);
+  color: #c8d8e4;
+}
+
+body.dark .custom-payment-input:focus {
+  border-color: #5b8a9a;
+  box-shadow: 0 0 0 3px rgba(91, 138, 154, 0.2);
+}
+
+body.dark .custom-payment-input::placeholder {
+  color: #4a7080;
+}
+
+body.dark td .savings-positive {
+  color: #4ac67e;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .calc-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .calc-input input {
+    width: 100%;
+  }
+
+  .calc-results {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-toggle-dark {
+    position: static;
+    transform: none;
+    margin-top: 10px;
+  }
+
+  .header {
+    flex-direction: column;
+  }
+}
